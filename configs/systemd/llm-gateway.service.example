@@ -1,0 +1,13 @@
+# ~/.config/systemd/user/llm-gateway.service
+[Unit]
+Description=LLM gateway (llama-swap)
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/llama-swap --config %h/.config/llama-swap/config.yaml --listen 127.0.0.1:8080
+Restart=on-failure
+RestartSec=5
+# MemoryMax=110G
+
+[Install]
+WantedBy=default.target

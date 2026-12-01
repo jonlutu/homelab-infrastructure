@@ -1,0 +1,18 @@
+{
+  "_note": "Template of serverless endpoint settings, kept so the endpoint can be recreated. Fill in your own ids.",
+  "endpoint": {
+    "name": "my-comfy-worker",
+    "source": "GitHub repo <owner>/<worker-repo>, branch main, Dockerfile at repo root",
+    "gpuTypeIds": ["<gpu type name from the console>"],
+    "gpuCount": 1,
+    "workersMin": 0,
+    "workersMax": 1,
+    "idleTimeout": 5,
+    "executionTimeoutMs": 1800000,
+    "flashboot": false,
+    "scalerType": "QUEUE_DELAY",
+    "scalerValue": 4,
+    "networkVolumeId": "<volume id>"
+  },
+  "network_volume": {"name": "models", "dataCenterId": "<DC id>", "size_gb": 160}
+}

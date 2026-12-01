@@ -1,0 +1,8 @@
+# ~/.config/systemd/user/backup.service
+[Unit]
+Description=Nightly backup
+
+[Service]
+Type=oneshot
+# Your backup command here; the wrapper writes the status file on success/failure.
+ExecStart=/bin/bash -c 'mkdir -p %h/.local/state; if /usr/local/bin/run-backup; then echo "$(date +%%s) OK"; else echo "$(date +%%s) FAIL"; fi > %h/.local/state/backup.status'

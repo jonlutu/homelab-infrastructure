@@ -1,0 +1,17 @@
+# ~/.config/containers/systemd/chat-ui.container
+[Unit]
+Description=Chat UI
+
+[Container]
+Image=docker.io/example/chat-ui@sha256:REPLACE_WITH_PINNED_DIGEST
+ContainerName=chat-ui
+PublishPort=127.0.0.1:3000:8080
+Volume=/srv/apps/chat-ui:/app/data:Z
+Environment=OPENAI_API_BASE_URL=http://host.containers.internal:8080/v1
+EnvironmentFile=%h/.config/homelab/chat-ui.env
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,26 @@
+# Copy to ~/.config/homelab/check.conf (sourced by scripts/check-all.sh). Bash syntax.
+
+# systemd --user services that must be active
+USER_SERVICES=(llm-gateway chat-ui)
+
+# "name|url|expected HTTP status"
+HTTP_CHECKS=(
+  "gateway models|http://127.0.0.1:8080/v1/models|200"
+  "chat ui|http://127.0.0.1:3000/|200"
+)
+
+# "path|warn-percent|fail-percent"
+DISKS=("/|85|93" "/srv|85|93")
+
+# Minimum free memory (GB) before WARN
+MIN_FREE_MEM_GB=15
+
+# Backup status file written by the backup job: first line "<epoch-seconds> OK|FAIL"
+BACKUP_STATUS_FILE="$HOME/.local/state/backup.status"
+BACKUP_MAX_AGE_HOURS=30
+
+# Files that must exist with mode 600 (never printed)
+SECRET_FILES=("$HOME/.config/homelab/runpod.key")
+
+# Optional: model manifest to verify (sizes only, read-only)
+MODELS_MANIFEST=""

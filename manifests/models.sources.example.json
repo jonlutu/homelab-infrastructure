@@ -1,0 +1,3 @@
+[
+  {"where": "ai-node", "path": "~/models/example/config.json", "repo": "openai-community/gpt2", "file": "config.json"}
+]

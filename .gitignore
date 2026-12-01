@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.key
+*.token
+*.pem
+*.gguf
+*.safetensors
+*.bundle
+*.log
+freeze-*/

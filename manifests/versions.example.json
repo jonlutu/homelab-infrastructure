@@ -1,0 +1,8 @@
+{
+  "_note": "Pins recorded after each tested upgrade. Update, then run scripts/freeze.sh.",
+  "llama.cpp": {"release": "bNNNN", "backend": "vulkan|rocm|cuda"},
+  "llama-swap": {"release": "vNNN"},
+  "comfyui": {"commit": "<sha>"},
+  "containers": {"chat-ui": "docker.io/example/chat-ui@sha256:<digest>"},
+  "os": {"distro": "<name version>", "kernel": "<uname -r>"}
+}
