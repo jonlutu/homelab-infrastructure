@@ -1,5 +1,7 @@
 # Homelab Infrastructure Reference
 
+[![checks](https://github.com/jonlutu/homelab-infrastructure/actions/workflows/checks.yml/badge.svg)](https://github.com/jonlutu/homelab-infrastructure/actions/workflows/checks.yml)
+
 A vendor-neutral reference for running a **self-hosted AI + general-purpose homelab**: how the pieces fit
 together, the configuration patterns that worked, and small, tested scripts for health checks, snapshots and
 rebuilds. Everything here is a template: paths, hostnames, IDs and secrets are placeholders or environment variables.

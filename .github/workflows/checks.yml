@@ -1,0 +1,30 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck (warnings and errors fail the build)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
+          git ls-files '*.sh' | xargs shellcheck -S warning
+      - name: Bash syntax
+        run: git ls-files '*.sh' | xargs -n1 bash -n
+      - name: Python syntax (standard library only)
+        run: git ls-files '*.py' | xargs python3 -m py_compile
+      - name: Example JSON files parse
+        run: for f in $(git ls-files '*.json'); do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - name: No real secrets or private addresses committed
+        run: |
+          if git grep -n -I -E '(sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|hf_[A-Za-z0-9]{30,}|BEGIN [A-Z ]*PRIVATE KEY|[0-9]{8,10}:[A-Za-z0-9_-]{35})' -- . ':!.github'; then
+            echo "Possible secret found"; exit 1; fi
