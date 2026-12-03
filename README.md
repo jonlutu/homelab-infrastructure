@@ -65,3 +65,7 @@ FREEZE_REPOS="$HOME/src/app1 $HOME/src/app2" FREEZE_DIR=/srv/backups bash script
 ## License
 
 MIT, see [`LICENSE`](LICENSE).
+
+## How this was built
+
+Designed, reviewed and operated by Jonathan Lutu. Much of the implementation was written with AI coding agents working under rules I set: they propose, I review and approve, every change runs through CI on a clean machine, and repository access is least-privilege (per-repo deploy keys). Commits made with an agent carry a `Co-Authored-By` line.
